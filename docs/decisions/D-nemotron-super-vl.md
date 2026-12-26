@@ -26,10 +26,22 @@ in both rosters. It stays writer-only.
 The alias names the model exactly. Pointing the old alias at a new model would make runs from before
 and after the change look like the work of one writer.
 
-**What is not established.** The choice rests on the catalogue and the model card. No live call to
-this model is recorded here, and no claim is made about how well it writes. It is a smaller model
-than the one it replaces. The `nemotron-3-super-120b-a12b` audition in D-logic-third-family measured
-an older model as a logic critic, so it does not carry over.
+**What was checked.** On 2026-12-26 these live calls went through the proxy to this account:
+
+- `ra doctor` resolved the alias and reported `json_schema` structured output and working tool calls.
+- All 3 one-tool requests returned a parsed tool call.
+- All 10 first drafts completed with the shipped writer prompt and a search tool that returned fixed
+  results. Each took between 68 and 114 seconds.
+- All 4 revisions under `revision.mode: ops` returned an operation that the splice applied.
+
+Two of the 10 drafts carried no `[1]` marker. One was kept and read: it declined to cite the fixed
+results because their `example.org` addresses are placeholders. The other was not kept, so its cause
+is not known.
+
+**What is not established.** No full run and no real search was made, and no claim is made about how
+well this model writes. It is a smaller model than the one it replaces. The
+`nemotron-3-super-120b-a12b` audition in D-logic-third-family measured an older model as a logic
+critic, so it does not carry over.
 
 **Deployment order.** The proxy must serve the new alias before this roster is deployed. Startup
 fails closed on an alias that the proxy does not serve.
