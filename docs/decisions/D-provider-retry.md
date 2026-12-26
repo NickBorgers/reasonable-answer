@@ -66,6 +66,9 @@ the defect above.
    repeatedly without aborting the run — the writer path, one-deep on revision rounds, was the only
    one that lacked that depth.
 
+   > Superseded in part by **D-nemotron-super-vl**: the third writer is now
+   > `nemotron-3.5-super-vl-120b-a12b`. The reason for having a third writer stands.
+
 **Author exclusion is untouched, and this is the claim to check.** Wrapping the writer rotation
 re-asks a model that already failed; it never re-asks the *previous author*, because
 `writer_pool` removed them before `_generate` saw the list. The invariant is enforced at the
