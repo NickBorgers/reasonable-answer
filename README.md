@@ -292,8 +292,8 @@ Everything lives in [config/roster.yaml](./config/roster.yaml). The roster is **
 
 ```yaml
 roster:
-  writers: [mistral-large-3, deepseek-v4-flash, nemotron-3-ultra]   # models that author reports
-  orchestrator: gemma4-small                                       # blind referee (optional; default writers[0])
+  writers: [mistral-large-3, deepseek-v4-flash, nemotron-3.5-super-vl-120b-a12b]   # models that author reports
+  orchestrator: gemma4-small                                                      # blind referee (optional; default writers[0])
   critics:
     logic:        [mistral-large-3, gemma4, glm-5.2]
     evidence:     [glm-5.2, gemma4]

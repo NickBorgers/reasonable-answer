@@ -47,9 +47,10 @@ token, so active-parameter counts do not reduce this):
 | `deepseek-v4-pro` | 1.6T/A49B | ~800GB | no — cannot load |
 | `glm-5.2` | 744B/A40B | ~375GB | yes — critic-only, all lenses |
 | `mistral-large-3` | 675B/A41B | ~340GB | yes — writer + logic (dropped from completeness, D-completeness-pool-noise) |
-| `nemotron-3-ultra` | 550B/A55B | ~275GB | yes — writer (D-provider-retry) |
+| `nemotron-3-ultra` | 550B/A55B | ~275GB | no — loads, but the hosted API no longer serves it to this account (D-nemotron-super-vl) |
 | `deepseek-v4-flash` | 284B/A13B | ~145GB | yes — writer |
 | `minimax-m3` | 230B/A10B | ~115GB | no — loads, but retired: unfit on both its lenses across three audits (D-minimax-retirement) |
+| `nemotron-3.5-super-vl-120b-a12b` | 120B/A12B | ~75GB | yes — writer (D-nemotron-super-vl) |
 | `gemma4-small` | 26B-A4B q8 | ~28GB | yes — orchestrator |
 | `gemma4` | 31B dense | ~16GB | yes — logic, evidence, completeness |
 

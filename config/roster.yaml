@@ -34,9 +34,11 @@ roster:
   writers:
     - mistral-large-3      # 675B/A41B Apache 2.0, ~340GB @4bit. Authors R1; every third draft after, failures aside.
     - deepseek-v4-flash    # 284B/A13B MIT, ~145GB @4bit.
-    - nemotron-3-ultra     # 550B/A55B open, ~275GB @4bit. Writer-only: it shrinks no
-                           # critic pool, and its Western corpus decorrelates a pool
-                           # that is otherwise one Mistral and one DeepSeek.
+    # 120B/A12B open, ~75GB @4bit. Replaces nemotron-3-ultra, which NVIDIA's hosted API
+    # no longer serves to this account (D-nemotron-super-vl). Writer-only: it shrinks no
+    # critic pool, and its Western corpus decorrelates a pool that is otherwise one
+    # Mistral and one DeepSeek.
+    - nemotron-3.5-super-vl-120b-a12b
 
   # Free, local (ollama), and pinned in memory. Its failure mode is a skipped polish
   # pass and nothing else: rule 9 is cap-gated and the LLM can only *enable* it.
