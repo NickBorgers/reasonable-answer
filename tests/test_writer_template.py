@@ -77,6 +77,41 @@ def test_writer_holds_headings_and_ambiguous_readings_to_the_same_standard():
     assert "you say which reading you answer" in system
 
 
+# ------------------------------------------------------ plain prose (D-plain-prose)
+
+
+def test_every_writer_call_carries_the_plain_prose_rules():
+    """In the system prompt, like the frame: a style stated only at the first draft decays
+    as later writers replace paragraphs."""
+    for search in (False, True):
+        assert prompts.WRITER_PLAIN_PROSE in prompts.writer_system(search)
+
+
+def test_the_conclusion_is_bounded_by_words_not_by_a_sentence_count():
+    """A cap of four sentences on an answer that must cover every part of the question and
+    the opposing view is met by writing four enormous sentences."""
+    s = prompts.REPORT_SKELETON
+    assert "under about 150 words" in s
+    assert "two to four" not in s
+    assert "strongest opposing view" in s
+
+
+def test_plain_prose_never_buys_simplicity_with_accuracy():
+    """The claim check reads one sentence at a time, so a split sentence keeps its marker
+    and a limiting condition stays in the sentence it limits."""
+    rules = prompts.WRITER_PLAIN_PROSE
+    assert "each part that states a material fact carries its own [n] marker" in rules
+    assert "stays in the same sentence as the claim" in rules
+    assert "Never drop a caveat to make a sentence shorter" in rules
+
+
+def test_plain_prose_does_not_widen_a_revision():
+    """Style is not a licence to rewrite text no fix task implicates (D-scoped-revision)."""
+    rules = prompts.WRITER_PLAIN_PROSE
+    assert "not a reason to change a passage no fix task implicates" in rules
+    assert "rather than adding a clause" in rules
+
+
 def test_no_top_level_title():
     # export_markdown already emits `# {question}` above the body; a template H1
     # would double it.

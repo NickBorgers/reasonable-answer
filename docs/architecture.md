@@ -357,6 +357,13 @@ a violation is the `unclear_structure` lens's business, not a new mechanical gat
 seeded round-1 artifact keeps its own shape until the first revision steers it toward the
 frame.
 
+**Report prose is written for an intelligent reader outside the field (D-plain-prose).** The same
+system prompt carries `prompts.WRITER_PLAIN_PROSE`: one idea in each sentence, meaning before
+statistics, technical terms explained at first use, and the full detail of a finding given once. The
+conclusion is bounded at about 150 words. A split sentence repeats its `[n]` marker, and a limiting
+condition stays in the sentence it limits, because the claim check reads one sentence at a time. It is
+prompt-only, and it gives a revision no licence to restyle a passage no fix task implicates.
+
 That same section is the **denominator** of a run's source-verification coverage
 (D-observed-source-coverage). `fetch.source_entries` splits it into bibliography entries and
 `fetch.coverage` tallies them against the outcomes the evidence lens's fetches produced. The split

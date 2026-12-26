@@ -8,9 +8,9 @@ answer. For a system whose point is to hand someone with a preconceived notion a
 defensible answer, burying the conclusion is a product defect, not a style preference.
 
 **Decision.** A fixed frame with a free middle, stated once as `prompts.REPORT_SKELETON`:
-`## Conclusion` first — a direct two-to-four-sentence cited answer that also names the strongest
-opposing view — then `## Key findings`, then `## The strongest counterargument`, then topical
-sections of the writer's choosing, then `## Sources`, byte-exact and last. Prompt-only: no new
+`## Conclusion` first — a direct cited answer that also names the strongest opposing view (two to
+four sentences as first decided; now about 150 words, D-plain-prose) — then `## Key findings`, then
+`## The strongest counterargument`, then topical sections of the writer's choosing, then `## Sources`, byte-exact and last. Prompt-only: no new
 mechanical gate, no new critic category. A skeleton violation is already the
 `unclear_structure` lens's business.
 
