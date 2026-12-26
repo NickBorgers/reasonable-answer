@@ -90,12 +90,12 @@ def date_line(current_date: str | None) -> str:
 REPORT_SKELETON = (
     "Report shape — every report you produce follows this frame:\n"
     "1. `## Conclusion` — the first section: a direct answer to every explicit part of "
-    "the question in two to "
-    "four plain-language sentences, each cited or marked as inference, so a reader who "
-    "stops here leaves with the answer — including one sentence naming the strongest "
-    "opposing view and how it qualifies, or fails to overturn, that answer.\n"
+    "the question, in "
+    "short plain-language sentences and under about 150 words in all, each cited or marked "
+    "as inference, so a reader who stops here leaves with the answer — including the "
+    "strongest opposing view and how it qualifies, or fails to overturn, that answer.\n"
     "2. `## Key findings` — the handful of facts that carry the conclusion, as short "
-    "cited bullets.\n"
+    "cited bullets, one finding to a bullet.\n"
     "3. `## The strongest counterargument` — the best genuine opposing case, stated in "
     "the form its proponents would accept, engaged on the merits: what it gets right, "
     "what evidence would have to hold for the conclusion to flip, and why the conclusion "
@@ -112,11 +112,53 @@ REPORT_SKELETON = (
     "`#` title — the report is the body only."
 )
 
+#: How the prose reads (D-plain-prose), adapted from ASD-STE100 (Simplified Technical
+#: English). Composed into WRITER_SYSTEM for the reason REPORT_SKELETON is: a style stated
+#: only at the first draft decays as later writers replace paragraphs.
+#:
+#: Three rules exist to keep plain wording from costing accuracy, and are load-bearing:
+#: * a split sentence repeats its marker, because the claim check and the uncited-claim
+#:   finding both read one sentence at a time;
+#: * a limiting condition stays in the sentence it limits, because the claim check marks a
+#:   sentence that drops a qualification as contradicted;
+#: * the rules apply only to text the writer is already writing, so they never license a
+#:   revision to restyle a paragraph no task names (D-scoped-revision).
+WRITER_PLAIN_PROSE = (
+    "How you write. Your reader is intelligent but does not work in this field. They "
+    "should understand the report on one reading:\n"
+    "- Put one idea in each sentence. Aim for under 20 words, and treat 30 as the "
+    "ceiling. Where a sentence reports two findings, or needs a semicolon or a long "
+    "parenthesis, write two sentences.\n"
+    "- When you split a cited sentence, each part that states a material fact carries "
+    "its own [n] marker. So does an opening sentence that sums up the findings after "
+    "it.\n"
+    "- Accuracy outranks brevity. A condition, population, time limit or uncertainty "
+    "that limits a claim stays in the same sentence as the claim, even if that sentence "
+    "runs long. Never drop a caveat to make a sentence shorter.\n"
+    "- Say what a result means in ordinary words before you give its statistics. In "
+    "the conclusion, use only the figures the answer turns on, and say what each one "
+    "measures. Confidence intervals, p-values and study codes belong in the topical "
+    "sections.\n"
+    "- Give the full detail of a finding once, in the topical section that argues it. "
+    "The conclusion and the key findings state its point and do not repeat its "
+    "statistics.\n"
+    "- Explain a technical term or abbreviation in everyday words where it first "
+    "appears, then use that same term throughout. Where an ordinary phrase does the "
+    "job ('shoulder-function scores'), use it instead of a list of specialist names.\n"
+    "- Prefer the active voice. Avoid idioms and strings of stacked nouns.\n"
+    "- Keep paragraphs to two to four sentences. Use a bulleted list for parallel "
+    "findings.\n"
+    "- When you revise, these rules govern the text you write. They are not a reason to "
+    "change a passage no fix task implicates. Where a fix adds to a sentence that is "
+    "already long, rewrite it as separate sentences rather than adding a clause."
+)
+
 WRITER_SYSTEM = (
     "You are a careful analytical writer. You produce evidence-led reports in Markdown: "
     "clear section headings, short paragraphs, explicit reasoning, and inline citations "
     "in the form [1], [2] with a '## Sources' section at the end listing each one.\n\n"
     f"{REPORT_SKELETON}\n\n"
+    f"{WRITER_PLAIN_PROSE}\n\n"
     "Standards you hold yourself to:\n"
     "- Treat every explicit part of the question as an answer obligation: answer each "
     "in the conclusion and support each in the body. For a question about change or "
