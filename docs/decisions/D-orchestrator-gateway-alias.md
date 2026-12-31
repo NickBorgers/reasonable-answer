@@ -18,8 +18,8 @@ so a roster that still named `gemma4-small` could not boot against that gateway.
   `LLM_PROXY_BASE_URL` and `LLM_PROXY_OPENAI_BASE_URL`. The old host name `llm` no longer resolves.
 
 **What this does not change.** No alias other than the orchestrator changes. `refine.alias` stays
-empty, so refinement uses the orchestrator alias. The deployed roster names a faster model there,
-because the refine call has a 5s timeout.
+empty, so refinement uses the orchestrator alias, now `mistral-large-3`. Its 5s timeout bounds the
+call but does not establish that this 675B model will answer within that window.
 
 **What is not established.** Nobody measured `mistral-large-3` as an orchestrator on the real
 controller loop in this repository. The deployed roster is the only evidence, and no regression has

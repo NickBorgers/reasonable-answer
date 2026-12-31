@@ -307,8 +307,8 @@ roster its best reviewer on every round it wrote — one round in three with the
 rotation (D-writer-rotation-pool).
 
 The `orchestrator` decides only whether a cosmetic polish pass is worth running. It sees bounded
-counts and returns one boolean, so it runs on the cheapest local model in the roster; if it fails,
-the run simply skips polish.
+counts and returns one boolean. The shipped roster configures `mistral-large-3`; if the
+orchestrator fails, the run simply skips polish.
 
 Models are addressed as **LiteLLM proxy aliases**; the proxy is one OpenAI-compatible endpoint for
 cloud and local models alike. At startup each alias is resolved to its underlying
