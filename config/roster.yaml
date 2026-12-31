@@ -18,7 +18,7 @@ proxy:
   # base_url is the fallback: $RA_PROXY_BASE_URL (or whatever base_url_env names)
   # overrides it when set, so a container can inject only its proxy URL and keep this
   # roster authoritative for everything else. Precedence: env > this value > default.
-  base_url: https://llm.featherback-mermaid.ts.net/v1
+  base_url: https://llm-ra.featherback-mermaid.ts.net/v1
   base_url_env: RA_PROXY_BASE_URL
   api_key_env: LITELLM_API_KEY
   api_key_fallback: fake-key
@@ -40,9 +40,11 @@ roster:
     # Mistral and one DeepSeek.
     - nemotron-3.5-super-vl-120b-a12b
 
-  # Free, local (ollama), and pinned in memory. Its failure mode is a skipped polish
-  # pass and nothing else: rule 9 is cap-gated and the LLM can only *enable* it.
-  orchestrator: gemma4-small
+  # Already a writer, so it adds no model to the roster. Its failure mode is a skipped
+  # polish pass and nothing else: rule 9 is cap-gated and the LLM can only *enable* it.
+  # (gemma4-small, the earlier orchestrator, is retired: no gateway serves it — see
+  # D-orchestrator-gateway-alias.)
+  orchestrator: mistral-large-3
 
   # minimax-m3 is retired from both pools it held (D-minimax-retirement). Three audits
   # across 2026-08-02..07 agreed and worsened: on logic 1.12 invented material issues
@@ -715,11 +717,13 @@ call_timeouts:
 # config/roster.default.yaml is, and it leaves refinement off so the image still starts
 # with nothing mounted and no network. compose.yaml mounts THIS file over it.
 #
-# `alias` is left empty, so refinement uses the orchestrator alias (gemma4-small):
-# local, free, already resolved and probed at startup, and orchestrator-class judgment
-# is exactly the shape of this task. Naming a different alias here would only buy real
-# isolation from run traffic if that alias is routed to a dedicated backend/resource
-# pool — the name alone proves nothing (see D-question-refinement's isolation accounting).
+# `alias` is left empty, so refinement uses the orchestrator alias (mistral-large-3):
+# already resolved and probed at startup, and orchestrator-class judgment is exactly
+# the shape of this task. Its 5s timeout below suits a small fast model better than a
+# 675B one; the deployed roster names `gpt-5.4-mini` here for that reason. Naming a
+# different alias here would only buy real isolation from run traffic if that alias is
+# routed to a dedicated backend/resource pool — the name alone proves nothing (see
+# D-question-refinement's isolation accounting).
 #
 # If you do point this at a faster cloud model: this alias has no degrade path (a bad
 # probe fails web boot closed, not just refinement). For a routed model, confirm that its
