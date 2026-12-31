@@ -130,7 +130,7 @@ class Budgets(BaseModel):
 class ProxyConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    base_url: str = "https://llm.featherback-mermaid.ts.net/v1"
+    base_url: str = "https://llm-ra.featherback-mermaid.ts.net/v1"
     #: Env var whose value, when set and non-empty, overrides `base_url`. Mirrors
     #: `api_key_env` (D-proxy-base-url): a containerized deployment can inject only the proxy URL
     #: — e.g. a Docker-bridge DNS name the baked Tailscale URL cannot resolve — and

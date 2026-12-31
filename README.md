@@ -293,7 +293,7 @@ Everything lives in [config/roster.yaml](./config/roster.yaml). The roster is **
 ```yaml
 roster:
   writers: [mistral-large-3, deepseek-v4-flash, nemotron-3.5-super-vl-120b-a12b]   # models that author reports
-  orchestrator: gemma4-small                                                      # blind referee (optional; default writers[0])
+  orchestrator: mistral-large-3                                                       # blind referee (optional; default writers[0])
   critics:
     logic:        [mistral-large-3, gemma4, glm-5.2]
     evidence:     [glm-5.2, gemma4]
@@ -307,8 +307,8 @@ roster its best reviewer on every round it wrote — one round in three with the
 rotation (D-writer-rotation-pool).
 
 The `orchestrator` decides only whether a cosmetic polish pass is worth running. It sees bounded
-counts and returns one boolean, so it runs on the cheapest local model in the roster; if it fails,
-the run simply skips polish.
+counts and returns one boolean. The shipped roster configures `mistral-large-3`; if the
+orchestrator fails, the run simply skips polish.
 
 Models are addressed as **LiteLLM proxy aliases**; the proxy is one OpenAI-compatible endpoint for
 cloud and local models alike. At startup each alias is resolved to its underlying

@@ -46,17 +46,16 @@ token, so active-parameter counts do not reduce this):
 | `kimi-k3` | 2.8T/A50B | ~1.4TB | no — cannot load |
 | `deepseek-v4-pro` | 1.6T/A49B | ~800GB | no — cannot load |
 | `glm-5.2` | 744B/A40B | ~375GB | yes — critic-only, all lenses |
-| `mistral-large-3` | 675B/A41B | ~340GB | yes — writer + logic (dropped from completeness, D-completeness-pool-noise) |
+| `mistral-large-3` | 675B/A41B | ~340GB | yes — writer + orchestrator + logic (dropped from completeness, D-completeness-pool-noise) |
 | `nemotron-3-ultra` | 550B/A55B | ~275GB | no — loads, but the hosted API no longer serves it to this account (D-nemotron-super-vl) |
 | `deepseek-v4-flash` | 284B/A13B | ~145GB | yes — writer |
 | `minimax-m3` | 230B/A10B | ~115GB | no — loads, but retired: unfit on both its lenses across three audits (D-minimax-retirement) |
 | `nemotron-3.5-super-vl-120b-a12b` | 120B/A12B | ~75GB | yes — writer (D-nemotron-super-vl) |
-| `gemma4-small` | 26B-A4B q8 | ~28GB | yes — orchestrator |
+| `gemma4-small` | 26B-A4B q8 | ~28GB | no — retired: no gateway serves it (D-orchestrator-gateway-alias) |
 | `gemma4` | 31B dense | ~16GB | yes — logic, evidence, completeness |
 
-**Residency policy:** pin the two Gemmas (~44GB — the orchestrator plus a critic body) and swap
-the rest through one large slot. `glm-5.2` at ~375GB plus the pinned pair is ~419GB, inside
-budget. Note the 768GB configuration is not yet a shipping product; treat the capacity as
+**Residency policy:** pin `gemma4` (~16GB, a critic body) and swap the rest through one large
+slot. `glm-5.2` at ~375GB plus the pinned critic is ~391GB, inside budget. Note the 768GB configuration is not yet a shipping product; treat the capacity as
 unconfirmed and the open-weight roster as the portable thing.
 
 ## Core loop: an alternating refine game with a blind referee
@@ -167,9 +166,8 @@ rather than supporting it — is set out in
 ## Toolchain (chosen, with precedent)
 
 - **Python + LangGraph** for the stateful loop; **LiteLLM proxy** (one OpenAI-compatible
-  endpoint) for *all* models. The roster is open-weight throughout, reached over the proxy;
-  one entry (`gemma4-small`, the orchestrator) is already served locally by Ollama, so moving
-  the rest onto the local box is a proxy-side change and not an application-side one.
+  endpoint) for *all* models. The roster is open-weight throughout, reached over the proxy,
+  so moving any model onto the local box is a proxy-side change and not an application-side one.
 - Modeled on the sibling project `~/code/hide-my-list` (Python + LangGraph + LiteLLM proxy).
 
 > **Critical caveat:** LangGraph state is *shared* across nodes, so isolation is not automatic.

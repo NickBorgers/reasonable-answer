@@ -25,7 +25,7 @@
 proxy:
   # A pull of the published image has no tailnet, so this is only a fallback: the
   # container sets $RA_PROXY_BASE_URL. Precedence: env > this value > default.
-  base_url: https://llm.featherback-mermaid.ts.net/v1
+  base_url: https://llm-ra.featherback-mermaid.ts.net/v1
   base_url_env: RA_PROXY_BASE_URL
   api_key_env: LITELLM_API_KEY
   api_key_fallback: fake-key
@@ -39,7 +39,7 @@ roster:
     - deepseek-v4-flash
     - nemotron-3.5-super-vl-120b-a12b
 
-  orchestrator: gemma4-small
+  orchestrator: mistral-large-3
 
   critics:
     logic:

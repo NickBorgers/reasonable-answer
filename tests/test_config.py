@@ -11,7 +11,7 @@ import pytest
 
 from reasonable_answer.config import ProxyConfig
 
-_DEFAULT = "https://llm.featherback-mermaid.ts.net/v1"
+_DEFAULT = "https://llm-ra.featherback-mermaid.ts.net/v1"
 
 
 def test_base_url_defaults_when_env_unset(monkeypatch):

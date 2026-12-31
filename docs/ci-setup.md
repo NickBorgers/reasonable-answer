@@ -99,8 +99,8 @@ never be reviewed.
 
 | name | value | used by |
 |---|---|---|
-| `LLM_PROXY_BASE_URL` | `https://llm.<tailnet>.ts.net/anthropic/` | Claude-path agents |
-| `LLM_PROXY_OPENAI_BASE_URL` | `https://llm.<tailnet>.ts.net/v1/` | Codex-path agents |
+| `LLM_PROXY_BASE_URL` | `https://llm-cloud.<tailnet>.ts.net/anthropic/` | Claude-path agents |
+| `LLM_PROXY_OPENAI_BASE_URL` | `https://llm-cloud.<tailnet>.ts.net/v1/` | Codex-path agents |
 | `AI_API_KEY` | `fake-key` | both — the proxy is tailnet-ACL'd, not key-authenticated |
 | `CI_AGENT_DEFAULT` | `codex` | which agent `/autoresolve` uses with no explicit choice |
 | `CI_IMAGE` | *(optional)* override for the agent image reference | agent jobs |
@@ -134,7 +134,7 @@ set as repository variables above:
 
 ```bash
 export AI_API_KEY=fake-key                                   # the proxy is ACL'd, not key-authed
-export LLM_PROXY_OPENAI_BASE_URL=https://llm.<tailnet>.ts.net/v1/
+export LLM_PROXY_OPENAI_BASE_URL=https://llm-cloud.<tailnet>.ts.net/v1/
 curl -s -H "Authorization: Bearer ${AI_API_KEY}" "${LLM_PROXY_OPENAI_BASE_URL}models"
 ```
 
